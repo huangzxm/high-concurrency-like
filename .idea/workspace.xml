@@ -4,8 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8c43cc72-e2da-46c6-8a4b-01df3a30706a" name="Changes" comment="">
+    <list default="true" id="8c43cc72-e2da-46c6-8a4b-01df3a30706a" name="Changes" comment="点赞记录表基础类&#10;注意点赞、取消点赞要用事物">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/config/RedisConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/constant/ThumbConstant.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/model/entity/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/model/entity/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/service/ThumbService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/service/ThumbService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/service/impl/BlogServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/service/impl/BlogServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/service/impl/ThumbServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/service/impl/ThumbServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,13 +32,45 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Maven.high-concurrency-like [clean].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/Code/high-concurrency-like/src/main/java/com/yuyuan",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "MavenSettings",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Code\high-concurrency-like\src\main\java\com\yuyuan" />
+      <recent name="D:\Code\high-concurrency-like\src\main\resources" />
+      <recent name="D:\Code\high-concurrency-like\src" />
+      <recent name="D:\Code\high-concurrency-like\src\test" />
+      <recent name="D:\Code\high-concurrency-like\src\main\java\com\yuyuan\thumb" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Code\high-concurrency-like\src" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="ThumbBackendApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="high-concurrency-like" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.yuyuan.thumb.ThumbBackendApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -48,11 +87,89 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1770467554226</updated>
-      <workItem from="1770467555360" duration="2000" />
+      <workItem from="1770467555360" duration="4405000" />
     </task>
+    <task id="LOCAL-00001" summary="init">
+      <option name="closed" value="true" />
+      <created>1770468641920</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1770468641920</updated>
+    </task>
+    <task id="LOCAL-00002" summary="knife4j">
+      <option name="closed" value="true" />
+      <created>1770469170525</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1770469170525</updated>
+    </task>
+    <task id="LOCAL-00003" summary="项目初始化">
+      <option name="closed" value="true" />
+      <created>1770469773759</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1770469773759</updated>
+    </task>
+    <task id="LOCAL-00004" summary="异常处理类">
+      <option name="closed" value="true" />
+      <created>1770469993586</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1770469993586</updated>
+    </task>
+    <task id="LOCAL-00005" summary="用户基础模块">
+      <option name="closed" value="true" />
+      <created>1770470460196</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1770470460196</updated>
+    </task>
+    <task id="LOCAL-00006" summary="博客基础模块">
+      <option name="closed" value="true" />
+      <created>1770470480504</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1770470480504</updated>
+    </task>
+    <task id="LOCAL-00007" summary="点赞记录表基础类&#10;注意点赞、取消点赞要用事物">
+      <option name="closed" value="true" />
+      <created>1770471105721</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1770471105721</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="init" />
+    <MESSAGE value="knife4j" />
+    <MESSAGE value="项目初始化" />
+    <MESSAGE value="异常处理类" />
+    <MESSAGE value="用户基础模块" />
+    <MESSAGE value="博客基础模块" />
+    <MESSAGE value="点赞记录表基础类&#10;注意点赞、取消点赞要用事物" />
+    <option name="LAST_COMMIT_MESSAGE" value="点赞记录表基础类&#10;注意点赞、取消点赞要用事物" />
   </component>
 </project>
