@@ -1,7 +1,9 @@
 package com.yuyuan.thumb.job;
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.text.StrPool;
 import cn.hutool.core.util.ObjUtil;
+import cn.hutool.core.util.StrUtil;
 import com.yuyuan.thumb.constant.ThumbConstant;
 import com.yuyuan.thumb.util.RedisKeyUtil;
 import jakarta.annotation.Resource;
@@ -32,11 +34,9 @@ public class SyncThumb2DBCompensatoryJob {
     @Scheduled(cron = "0 0 2 * * *")
     public void run() {
         log.info("开始补偿数据");
-        Set<String> thumbKeys = redisTemplate.keys(RedisKeyUtil.getTempThumbKey("") + "*"); // 获取所有临时点赞的 Redis key
-        Set<String> needHandleDataSet = new HashSet<>(); // 需要处理的数据集合
-        thumbKeys.stream()
-                .filter(ObjUtil::isNotNull).forEach(thumbKey -> needHandleDataSet
-                        .add(thumbKey.replace(ThumbConstant.TEMP_THUMB_KEY_PREFIX.formatted(""), ""))); // 将 Redis key 中的时间部分提取出来
+        Set<String> thumbKeys = redisTemplate.keys(RedisKeyUtil.getTempThumbKey("") + "*");
+        Set<String> needHandleDataSet = new HashSet<>();
+        thumbKeys.stream().filter(ObjUtil::isNotNull).forEach(thumbKey -> needHandleDataSet.add(thumbKey.replace(ThumbConstant.TEMP_THUMB_KEY_PREFIX.formatted(""), "")));
 
         if (CollUtil.isEmpty(needHandleDataSet)) {
             log.info("没有需要补偿的临时数据");

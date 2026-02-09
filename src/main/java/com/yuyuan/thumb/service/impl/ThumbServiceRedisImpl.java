@@ -16,6 +16,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
@@ -23,7 +24,7 @@ import java.util.Arrays;
 /**
  * @author pine
  */
-@Service("thumbService")
+@Service("thumbServiceRedis")
 @Slf4j
 @RequiredArgsConstructor
 public class ThumbServiceRedisImpl extends ServiceImpl<ThumbMapper, Thumb>
@@ -41,7 +42,7 @@ public class ThumbServiceRedisImpl extends ServiceImpl<ThumbMapper, Thumb>
         User loginUser = userService.getLoginUser(request);
         Long blogId = doThumbRequest.getBlogId();
 
-        String timeSlice = getTimeSlice(); //获取时间片
+        String timeSlice = getTimeSlice();
         // Redis Key
         String tempThumbKey = RedisKeyUtil.getTempThumbKey(timeSlice);
         String userThumbKey = RedisKeyUtil.getUserThumbKey(loginUser.getId());
@@ -49,7 +50,7 @@ public class ThumbServiceRedisImpl extends ServiceImpl<ThumbMapper, Thumb>
         // 执行 Lua 脚本
         long result = redisTemplate.execute(
                 RedisLuaScriptConstant.THUMB_SCRIPT,
-                Arrays.asList(tempThumbKey, userThumbKey), // 时间维度、用户维度
+                Arrays.asList(tempThumbKey, userThumbKey),
                 loginUser.getId(),
                 blogId
         );
