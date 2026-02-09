@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8c43cc72-e2da-46c6-8a4b-01df3a30706a" name="Changes" comment="补偿任务：防止极端情况">
+    <list default="true" id="8c43cc72-e2da-46c6-8a4b-01df3a30706a" name="Changes" comment="其它处理">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/ThumbBackendApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/ThumbBackendApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/service/impl/ThumbServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/yuyuan/thumb/service/impl/ThumbServiceImpl.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -90,7 +88,7 @@
       <option name="presentableId" value="Default" />
       <updated>1770467554226</updated>
       <workItem from="1770467555360" duration="4405000" />
-      <workItem from="1770514862166" duration="6950000" />
+      <workItem from="1770514862166" duration="7095000" />
     </task>
     <task id="LOCAL-00001" summary="init">
       <option name="closed" value="true" />
@@ -228,7 +226,15 @@
       <option name="project" value="LOCAL" />
       <updated>1770523819292</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="其它处理">
+      <option name="closed" value="true" />
+      <created>1770523890030</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1770523890030</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -263,6 +269,7 @@
     <MESSAGE value="SQL：批量更新blog" />
     <MESSAGE value="定时同步任务：将Redis中的临时点赞数据同步到数据库中，并且使用虚拟线程删除Redis中点赞数据" />
     <MESSAGE value="补偿任务：防止极端情况" />
-    <option name="LAST_COMMIT_MESSAGE" value="补偿任务：防止极端情况" />
+    <MESSAGE value="其它处理" />
+    <option name="LAST_COMMIT_MESSAGE" value="其它处理" />
   </component>
 </project>
