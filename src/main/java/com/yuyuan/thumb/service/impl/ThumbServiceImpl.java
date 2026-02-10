@@ -3,13 +3,13 @@ package com.yuyuan.thumb.service.impl;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.yuyuan.thumb.constant.ThumbConstant;
 import com.yuyuan.thumb.manager.cache.CacheManager;
+import com.yuyuan.thumb.mapper.ThumbMapper;
 import com.yuyuan.thumb.model.dto.thumb.DoThumbRequest;
 import com.yuyuan.thumb.model.entity.Blog;
 import com.yuyuan.thumb.model.entity.Thumb;
 import com.yuyuan.thumb.model.entity.User;
 import com.yuyuan.thumb.service.BlogService;
 import com.yuyuan.thumb.service.ThumbService;
-import com.yuyuan.thumb.mapper.ThumbMapper;
 import com.yuyuan.thumb.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +21,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 /**
  * @author pine
  */
-@Service("thumbService")
+@Service("thumbServiceLocalCache")
 @Slf4j
 @RequiredArgsConstructor
 public class ThumbServiceImpl extends ServiceImpl<ThumbMapper, Thumb>
