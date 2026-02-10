@@ -3,11 +3,11 @@ package com.yuyuan.thumb.service.impl;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ObjUtil;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.yuyuan.thumb.mapper.BlogMapper;
 import com.yuyuan.thumb.model.entity.Blog;
 import com.yuyuan.thumb.model.entity.User;
 import com.yuyuan.thumb.model.vo.BlogVO;
 import com.yuyuan.thumb.service.BlogService;
-import com.yuyuan.thumb.mapper.BlogMapper;
 import com.yuyuan.thumb.service.ThumbService;
 import com.yuyuan.thumb.service.UserService;
 import com.yuyuan.thumb.util.RedisKeyUtil;
@@ -51,8 +51,10 @@ public class BlogServiceImpl extends ServiceImpl<BlogMapper, Blog>
         BlogVO blogVO = new BlogVO();
         BeanUtil.copyProperties(blog, blogVO);
 
-        Boolean exist = thumbService.hasThumb(blog.getId(), loginUser.getId());
-        blogVO.setHasThumb(exist);
+        if (loginUser != null) {
+            Boolean exist = thumbService.hasThumb(blog.getId(), loginUser.getId());
+            blogVO.setHasThumb(exist);
+        }
 
         return blogVO;
     }

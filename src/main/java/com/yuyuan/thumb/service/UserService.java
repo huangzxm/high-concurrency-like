@@ -1,7 +1,7 @@
 package com.yuyuan.thumb.service;
 
-import com.yuyuan.thumb.model.entity.User;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.yuyuan.thumb.model.entity.User;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**

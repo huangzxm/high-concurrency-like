@@ -1,16 +1,13 @@
 package com.yuyuan.thumb.job;
 
 import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.text.StrPool;
 import cn.hutool.core.util.ObjUtil;
-import cn.hutool.core.util.StrUtil;
 import com.yuyuan.thumb.constant.ThumbConstant;
 import com.yuyuan.thumb.util.RedisKeyUtil;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -21,7 +18,7 @@ import java.util.Set;
  *
  * @author pine
  */
-@Component
+// @Component
 @Slf4j
 public class SyncThumb2DBCompensatoryJob {
 

@@ -1,10 +1,11 @@
 package com.yuyuan.thumb.manager.cache;
 
-import java.util.*;
-import java.util.concurrent.*;
-
 import cn.hutool.core.util.HashUtil;
 import lombok.Data;
+
+import java.util.*;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 
 /**
  * @author pine
@@ -40,8 +41,8 @@ public class HeavyKeeper implements TopK {
             }
         }
 
-        this.minHeap = new PriorityQueue<>(Comparator.comparingInt(n -> n.count)); //根据count字段进行排序
-        this.expelledQueue = new LinkedBlockingQueue<>(); //使用LinkedBlockingQueue作为 expelledQueue
+        this.minHeap = new PriorityQueue<>(Comparator.comparingInt(n -> n.count));
+        this.expelledQueue = new LinkedBlockingQueue<>();
         this.random = new Random();
         this.total = 0;
     }
@@ -53,8 +54,8 @@ public class HeavyKeeper implements TopK {
         int maxCount = 0;
 
         for (int i = 0; i < depth; i++) {
-            int bucketNumber = Math.abs(hash(keyBytes)) % width; // 计算哈希值并取绝对值，然后对width取模，得到bucketNumber
-            Bucket bucket = buckets[i][bucketNumber]; // 找到对应的桶
+            int bucketNumber = Math.abs(hash(keyBytes)) % width;
+            Bucket bucket = buckets[i][bucketNumber];
             
             synchronized (bucket) {
                 if (bucket.count == 0) {
